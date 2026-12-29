@@ -1,3 +1,8 @@
+## 0.3.0
+
+* [BREAKING] upgrade `qs-codec` requirement from `>=1.5.0, <2.0.0` to `>=2.0.0, <3.0.0` (aligns query decoding and encoding with Node `qs` `6.17.2`, including literal `,` separators under `ListFormat.COMMA` while keeping commas inside scalar values percent-encoded as `%2C`)
+* [CHORE] add Python `3.15` / `3.15t` and PyPy `3.12` test matrix coverage and pin Python `3.8` / `3.9` CI jobs to `ubuntu-24.04`
+
 ## 0.2.2
 
 * [CHORE] add free-threaded CPython 3.14t tox and GitHub Actions coverage

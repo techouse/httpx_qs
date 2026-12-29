@@ -32,11 +32,12 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Programming Language :: Python :: Free Threading",
-    "Programming Language :: Python :: Free Threading :: 2 - Beta",
+    "Programming Language :: Python :: Free Threading :: 3 - Stable",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content :: CGI Tools/Libraries",
     "Topic :: Software Development :: Libraries",
@@ -47,7 +48,7 @@ classifiers = [
 ]
 dependencies = [
     "httpx>=0.28.1, <1.0.0",
-    "qs-codec>=1.5.0, <2.0.0",
+    "qs-codec>=2.0.0, <3.0.0",
 ]
 dynamic = ["version"]
 
@@ -56,7 +57,7 @@ Homepage = "https://techouse.github.io/httpx_qs/"
 Documentation = "https://techouse.github.io/httpx_qs/"
 Repository = "https://github.com/techouse/httpx_qs.git"
 Issues = "https://github.com/techouse/httpx_qs/issues"
-Changelog = "https://github.com/techouse/httpx_qs/blob/master/CHANGELOG.md"
+Changelog = "https://github.com/techouse/httpx_qs/blob/main/CHANGELOG.md"
 Sponsor = "https://github.com/sponsors/techouse"
 PayPal = "https://paypal.me/ktusar"
 
@@ -64,8 +65,9 @@ PayPal = "https://paypal.me/ktusar"
 dev = [
     "pytest>=8.1.2",
     "pytest-cov>=5.0.0",
-    "mypy>=1.10.0; platform_python_implementation != \"PyPy\"",
-    "mypy<1.19; platform_python_implementation == \"PyPy\"",
+    "mypy<1.11; python_version < \"3.9\"",
+    "mypy<1.19; python_version >= \"3.9\" and platform_python_implementation == \"PyPy\"",
+    "mypy>=1.11; python_version >= \"3.9\" and platform_python_implementation != \"PyPy\"",
     "toml>=0.10.2",
     "tox",
     "black",
@@ -92,7 +94,7 @@ include = ["src/httpx_qs/py.typed"]
 
 [tool.black]
 line-length = 120
-target-version = ["py38", "py39", "py310", "py311", "py312", "py313", "py314"]
+target-version = ["py38", "py39", "py310", "py311", "py312", "py313", "py314", "py315"]
 include = '\.pyi?$'
 exclude = '''
 (
