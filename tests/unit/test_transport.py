@@ -107,6 +107,17 @@ class TestTransport:
         assert "tags%5B%5D=base" in qp
         assert "tags%5B%5D=extra" in qp
 
+    def test_comma_list_format_uses_literal_commas(self) -> None:
+        res: Response = self.client.get(
+            "https://example.com",
+            params={"tags": "a,b"},
+            extensions={
+                "extra_query_params": {"tags": ["c"]},
+                "extra_query_params_options": EncodeOptions(list_format=ListFormat.COMMA),
+            },
+        )
+        assert str(res.request.url).endswith("?tags=a%2Cb,c")
+
 
 class DummyTransport(BaseTransport):
     """A dummy transport that simply returns a 200 response without real I/O."""

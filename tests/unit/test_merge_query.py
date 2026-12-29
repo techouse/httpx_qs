@@ -1,4 +1,5 @@
 import pytest
+from qs_codec import EncodeOptions, ListFormat
 
 from httpx_qs import MergePolicy, merge_query
 
@@ -42,3 +43,15 @@ class TestMergeQuery:
     def test_merge_policy_accepts_string_value(self) -> None:
         result: str = merge_query(self.base_existing, {"a": 2}, policy="replace")
         assert result.endswith("a=2")
+
+    def test_merge_comma_list_format_uses_literal_commas(self) -> None:
+        result: str = merge_query(
+            "https://example.com?tags=a%2Cb",
+            {"tags": ["c", "d"]},
+            options=EncodeOptions(list_format=ListFormat.COMMA),
+        )
+        assert result == "https://example.com?tags=a%2Cb,c,d"
+
+    def test_merge_preserves_mixed_plain_and_bracket_order(self) -> None:
+        result: str = merge_query("https://example.com?a[]=1&a=2&a[]=3", {"a": "4"})
+        assert result == "https://example.com?a=1&a=2&a=3&a=4"
